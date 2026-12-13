@@ -97,3 +97,8 @@ npm run dev
 ## License
 
 This project is provided for personal and educational use. Mercedes-Benz and the three-pointed star are trademarks of Mercedes-Benz Group AG.
+
+<img width="1486" height="1004" alt="mercedes_web_screen_4" src="https://github.com/user-attachments/assets/14f0864b-e7ea-46e2-b306-264066a52ada" />
+<img width="1480" height="1001" alt="mercedes_web_screen_3" src="https://github.com/user-attachments/assets/9494a564-e51e-4b57-bf82-1277ee323b47" />
+<img width="1479" height="1003" alt="mercedes_web_screen_2" src="https://github.com/user-attachments/assets/d7c11d56-92ad-440b-9437-0c11f8ca1331" />
+<img width="1483" height="998" alt="mercedes_web_screen_1" src="https://github.com/user-attachments/assets/ae6ae965-ff51-48e5-8552-a3c58ad8f44f" />
