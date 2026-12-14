@@ -6,8 +6,8 @@ A sleek, all-dark-mode WebGL2 web application that recreates the classic rotatin
 
 - **Pure Dark-Mode 3D Viewport (`#000000`)**: Full-viewport WebGL canvas loading `public/models/mercedes_benz_logo.glb` via `GLTFLoader`, auto-centered and normalized so `1.00×` fills ~60% of the viewport height.
 - **PBR Chrome & Procedural Studio IBL**: Generates a custom `PMREMGenerator` environment map from emissive studio softbox panels per lighting motif, paired with directional key (`[5, 6, 4]`) and rim (`[-4, -2, -5]`) lights.
-- **Specular Sparkle Post-Processing**: `EffectComposer` pipeline with `RenderPass`, `UnrealBloomPass` (high-threshold specular glints), and `OutputPass` (`ACESFilmicToneMapping`).
-- **9 Luxury Automotive Lighting Motifs**:
+- **Specular Sparkle & Edge-Softened Post-Processing**: `EffectComposer` pipeline using a 4× MSAA `HalfFloatType` `WebGLRenderTarget`, `RenderPass`, `UnrealBloomPass` (high-threshold specular glints), `OutputPass` (`ACESFilmicToneMapping`), and `ShaderPass(FXAAShader)` for smooth silhouette edges during rotation, paired with softened `PMREMGenerator` studio reflections (`sigma: 0.05`).
+- **12 Luxury Automotive Lighting Motifs**:
   - `Classic Silver Studio` *(Default)*
   - `Midnight Obsidian`
   - `Warm Platinum`
@@ -17,6 +17,9 @@ A sleek, all-dark-mode WebGL2 web application that recreates the classic rotatin
   - `AMG Night Studio`
   - `EQ Electric Horizon`
   - `Concours d'Elegance`
+  - `Emerald Racing Satin`
+  - `Bespoke Rose Bronze`
+  - `Selenite Magno Graphite`
 - **Live Options Panel**: Floating dark-glass dialog (`backdrop-blur-xl`) with instant real-time 3D preview, `localStorage` persistence (`OK`), snapshot revert (`Cancel` / `Esc`), and factory restore (`Reset`).
 - **Top-Left Real-Time Telemetry HUD** *(Optional)*: Tiny-font (`10px`) monospace overlay displaying live `FPS`, frame time (`ms`), JS heap memory (`MB`, on supported Chromium browsers), viewport resolution & DPR, playback state, rotation direction/speed, live Y-axis angle (`000°–359°`), interpolated scale, active lighting motif, light/sparkle multipliers, and WebGL draw calls / triangle counts.
 - **Fullscreen Screensaver Mode**: Closes the Options panel and auto-hides the top-bar controls, telemetry HUD, and mouse cursor after `2.5s` of inactivity; moving the mouse reveals them again.
@@ -25,18 +28,18 @@ A sleek, all-dark-mode WebGL2 web application that recreates the classic rotatin
 
 | Control | Range / Options | Step | Default |
 | --- | --- | --- | --- |
-| **Lighting Motif** | 9 studio presets | — | `Classic Silver Studio` |
+| **Lighting Motif** | 12 studio presets | — | `Classic Silver Studio` |
 | **Logo Size** | `0.25×` – `1.50×` | `0.05` | `0.50×` |
 | **Rotation Speed** | `0.00×` – `2.00×` | `0.05` | `0.60×` |
 | **Rotation Direction** | `Clockwise` \| `Anti-Clockwise` | — | `Anti-Clockwise` |
 | **Light Intensity** | `0.00×` – `2.50×` | `0.05` | `1.25×` |
-| **Sparkle Intensity** | `0.00×` – `2.00×` | `0.05` | `0.75×` |
+| **Sparkle Intensity** | `0.00×` – `1.00×` | `0.05` | `0.75×` |
 | **Telemetry HUD** | `Off` \| `On` (`Top-Left`) | — | `Off` |
 
 ## Tech Stack
 
 - **Framework:** React 19 + TypeScript + Vite
-- **3D & Post-Processing:** Three.js (`three`, `GLTFLoader`, `PMREMGenerator`, `EffectComposer`, `UnrealBloomPass`, `OutputPass`)
+- **3D & Post-Processing:** Three.js (`three`, `GLTFLoader`, `PMREMGenerator`, `EffectComposer`, `UnrealBloomPass`, `OutputPass`, `ShaderPass`, `FXAAShader`)
 - **Styling & Icons:** Tailwind CSS v4 (`@tailwindcss/vite`) + `lucide-react`
 - **Testing:** Vitest + `jsdom`
 
@@ -56,7 +59,7 @@ mercedes-screensaver-web/
     ├── App.tsx                     # State, snapshot/cancel/OK persistence, fullscreen inactivity
     ├── index.css                   # Tailwind v4 + custom tick-marked blue slider styles
     ├── types/
-    │   ├── settings.ts             # Settings types, defaults, 9 motifs, localStorage helpers
+    │   ├── settings.ts             # Settings types, defaults, 12 motifs, localStorage helpers
     │   └── settings.test.ts        # Unit tests for defaults, motifs, and persistence
     ├── components/
     │   ├── ScreensaverCanvas.tsx   # Full-viewport Three.js host & ResizeObserver
