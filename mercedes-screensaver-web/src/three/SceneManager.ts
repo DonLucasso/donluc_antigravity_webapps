@@ -4,6 +4,8 @@ import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
+import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass.js';
+import { FXAAShader } from 'three/examples/jsm/shaders/FXAAShader.js';
 import {
   LIGHTING_MOTIFS,
   type LightingMotifId,
@@ -44,6 +46,7 @@ export class SceneManager {
   private readonly camera: THREE.PerspectiveCamera;
   private readonly composer: EffectComposer;
   private readonly bloomPass: UnrealBloomPass;
+  private readonly fxaaPass: ShaderPass;
   private readonly keyLight: THREE.DirectionalLight;
   private readonly rimLight: THREE.DirectionalLight;
   private readonly logoPivot: THREE.Group;
@@ -106,7 +109,15 @@ export class SceneManager {
     this.logoPivot = new THREE.Group();
     this.scene.add(this.logoPivot);
 
-    this.composer = new EffectComposer(this.renderer);
+    const pixelRatio = this.renderer.getPixelRatio();
+    const maxSamples = this.renderer.capabilities.maxSamples ?? 0;
+    const composerTarget = new THREE.WebGLRenderTarget(width, height, {
+      type: THREE.HalfFloatType,
+      samples: Math.min(4, maxSamples),
+    });
+
+    this.composer = new EffectComposer(this.renderer, composerTarget);
+    this.composer.setPixelRatio(pixelRatio);
     this.composer.addPass(new RenderPass(this.scene, this.camera));
 
     this.bloomPass = new UnrealBloomPass(
@@ -117,6 +128,13 @@ export class SceneManager {
     );
     this.composer.addPass(this.bloomPass);
     this.composer.addPass(new OutputPass());
+
+    this.fxaaPass = new ShaderPass(FXAAShader);
+    this.fxaaPass.uniforms['resolution'].value.set(
+      1 / (width * pixelRatio),
+      1 / (height * pixelRatio)
+    );
+    this.composer.addPass(this.fxaaPass);
 
     this.clock = new THREE.Clock();
 
@@ -285,8 +303,13 @@ export class SceneManager {
     this.camera.aspect = safeWidth / safeHeight;
     this.camera.updateProjectionMatrix();
 
+    const pixelRatio = this.renderer.getPixelRatio();
     this.renderer.setSize(safeWidth, safeHeight);
     this.composer.setSize(safeWidth, safeHeight);
+    this.fxaaPass.uniforms['resolution'].value.set(
+      1 / (safeWidth * pixelRatio),
+      1 / (safeHeight * pixelRatio)
+    );
   }
 
   private startLoop(): void {
@@ -345,6 +368,9 @@ export class SceneManager {
     this.scene.environment = null;
     this.chromeMaterials = [];
 
+    for (const pass of this.composer.passes) {
+      pass.dispose();
+    }
     this.composer.dispose();
     this.renderer.dispose();
 

@@ -25,7 +25,7 @@ describe('settings', () => {
     });
   });
 
-  it('defines all nine luxury automotive lighting motifs', () => {
+  it('defines all twelve luxury automotive lighting motifs', () => {
     expect(Object.keys(LIGHTING_MOTIFS)).toEqual([
       'classic-silver',
       'midnight-obsidian',
@@ -36,6 +36,9 @@ describe('settings', () => {
       'amg-night-studio',
       'eq-electric-horizon',
       'concours-gallery',
+      'emerald-racing-satin',
+      'bespoke-rose-bronze',
+      'selenite-magno-graphite',
     ]);
   });
 
@@ -46,7 +49,7 @@ describe('settings', () => {
       rotationSpeed: 1.4,
       rotationDirection: 'clockwise',
       lightIntensity: 1.8,
-      sparkleIntensity: 1.2,
+      sparkleIntensity: 0.9,
       showTelemetry: true,
     };
 
@@ -67,6 +70,7 @@ describe('settings', () => {
         lightingMotif: 'toString',
         logoSize: 99,
         rotationDirection: 'sideways',
+        sparkleIntensity: 1.5,
         showTelemetry: 'yes',
       })
     );

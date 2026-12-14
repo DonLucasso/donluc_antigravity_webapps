@@ -28,7 +28,7 @@ export function createStudioEnvironment(
     envScene.add(mesh);
   }
 
-  const renderTarget = pmremGenerator.fromScene(envScene, 0.035);
+  const renderTarget = pmremGenerator.fromScene(envScene, 0.05);
 
   geometry.dispose();
   for (const mat of materials) {

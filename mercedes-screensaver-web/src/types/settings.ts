@@ -7,7 +7,10 @@ export type LightingMotifId =
   | 'maybach-champagne'
   | 'amg-night-studio'
   | 'eq-electric-horizon'
-  | 'concours-gallery';
+  | 'concours-gallery'
+  | 'emerald-racing-satin'
+  | 'bespoke-rose-bronze'
+  | 'selenite-magno-graphite';
 
 export type RotationDirection = 'clockwise' | 'anti-clockwise';
 
@@ -195,6 +198,54 @@ export const LIGHTING_MOTIFS: Record<LightingMotifId, LightingMotifConfig> = {
       { color: '#94A3B8', intensity: 1.5, position: [0, -8, -4], scale: [12, 4, 1] },
     ],
   },
+  'emerald-racing-satin': {
+    id: 'emerald-racing-satin',
+    label: 'Emerald Racing Satin',
+    keyColor: '#DDF4E8',
+    keyIntensity: 2.2,
+    rimColor: '#1E8A5E',
+    rimIntensity: 1.45,
+    baseMetalColor: '#E5F2EC',
+    roughness: 0.15,
+    baseEnvIntensity: 1.18,
+    panels: [
+      { color: '#DDF4E8', intensity: 3.9, position: [6, 7, 5], scale: [9.5, 4.5, 1] },
+      { color: '#1E8A5E', intensity: 2.9, position: [-7, -1, -5], scale: [8, 4.5, 1] },
+      { color: '#74C69D', intensity: 1.8, position: [0, 9, -3], scale: [11, 2.5, 1] },
+    ],
+  },
+  'bespoke-rose-bronze': {
+    id: 'bespoke-rose-bronze',
+    label: 'Bespoke Rose Bronze',
+    keyColor: '#F6D6C8',
+    keyIntensity: 2.3,
+    rimColor: '#B86B52',
+    rimIntensity: 1.35,
+    baseMetalColor: '#F7E3DA',
+    roughness: 0.11,
+    baseEnvIntensity: 1.22,
+    panels: [
+      { color: '#F6D6C8', intensity: 4.2, position: [6, 7, 5], scale: [9.5, 5, 1] },
+      { color: '#B86B52', intensity: 2.6, position: [-7, -2, -5], scale: [7.5, 4.5, 1] },
+      { color: '#FFEBE2', intensity: 2.3, position: [0, 9, -2], scale: [11, 2.5, 1] },
+    ],
+  },
+  'selenite-magno-graphite': {
+    id: 'selenite-magno-graphite',
+    label: 'Selenite Magno Graphite',
+    keyColor: '#DCE3EC',
+    keyIntensity: 2.15,
+    rimColor: '#64748B',
+    rimIntensity: 1.3,
+    baseMetalColor: '#9EA7B3',
+    roughness: 0.21,
+    baseEnvIntensity: 1.05,
+    panels: [
+      { color: '#DCE3EC', intensity: 3.8, position: [0, 8.5, 4], scale: [12, 2.6, 1] },
+      { color: '#64748B', intensity: 2.3, position: [-7, -2, -5], scale: [8, 5, 1] },
+      { color: '#94A3B8', intensity: 1.9, position: [7, -1, -5], scale: [6, 6, 1] },
+    ],
+  },
 };
 
 export const STORAGE_KEY = 'mercedes-screensaver-settings-v1';
@@ -233,7 +284,7 @@ export function loadSettings(): ScreensaverSettings {
       rotationSpeed: sanitizeNumber(record.rotationSpeed, 0, 2.0, DEFAULT_SETTINGS.rotationSpeed),
       rotationDirection: direction,
       lightIntensity: sanitizeNumber(record.lightIntensity, 0, 2.5, DEFAULT_SETTINGS.lightIntensity),
-      sparkleIntensity: sanitizeNumber(record.sparkleIntensity, 0, 2.0, DEFAULT_SETTINGS.sparkleIntensity),
+      sparkleIntensity: sanitizeNumber(record.sparkleIntensity, 0, 1.0, DEFAULT_SETTINGS.sparkleIntensity),
       showTelemetry:
         typeof record.showTelemetry === 'boolean'
           ? record.showTelemetry

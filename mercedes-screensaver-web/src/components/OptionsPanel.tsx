@@ -167,7 +167,7 @@ export function OptionsPanel({
             label="Sparkle Intensity"
             value={settings.sparkleIntensity}
             min={0}
-            max={2.0}
+            max={1.0}
             step={0.05}
             onChange={(sparkleIntensity) => onChange({ ...settings, sparkleIntensity })}
           />
